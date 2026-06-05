@@ -274,11 +274,23 @@ document
 
 function borrarUno(){
 
-document
-.getElementById(
-"num2"
-)
-.value="";
+let n1 =
+document.getElementById("num1");
+
+let n2 =
+document.getElementById("num2");
+
+if(n2.value !== ""){
+
+n2.value="";
+
+}
+
+else{
+
+n1.value="";
+
+}
 
 }
 
