@@ -1,56 +1,88 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Calculadora Bonita</title>
 
 <style>
 
 body{
-background:linear-gradient(135deg,#7F7FD5,#86A8E7,#91EAE4);
+margin:0;
+
 height:100vh;
+
 display:flex;
+
 justify-content:center;
+
 align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#8EC5FC,
+#E0C3FC
+);
+
 font-family:Arial;
+
 }
 
 .calculadora{
+
 background:white;
+
 padding:30px;
-border-radius:25px;
-width:320px;
+
+border-radius:30px;
+
+width:330px;
 
 box-shadow:
-0 20px 40px rgba(0,0,0,.25);
+
+0 20px 45px rgba(0,0,0,.2);
 
 }
 
 h1{
+
 text-align:center;
-color:#6A5ACD;
+
+color:#8A5CF6;
+
 }
 
 input{
+
 width:100%;
+
 padding:15px;
+
 margin:10px 0;
 
 border:none;
 
-border-radius:12px;
+border-radius:15px;
 
 background:#f3f3f3;
 
 font-size:18px;
+
+box-sizing:border-box;
+
 }
 
 .botones{
 
 display:grid;
 
-grid-template-columns:repeat(2,1fr);
+grid-template-columns:
+repeat(3,1fr);
 
-gap:12px;
+gap:10px;
 
 }
 
@@ -64,11 +96,11 @@ border-radius:15px;
 
 font-size:22px;
 
-color:white;
-
 cursor:pointer;
 
-transition:.3s;
+color:white;
+
+transition:.2s;
 
 }
 
@@ -79,7 +111,7 @@ transform:scale(1.05);
 }
 
 .suma{
-background:#6A5ACD;
+background:#6C63FF;
 }
 
 .resta{
@@ -94,17 +126,31 @@ background:#00C897;
 background:#FFB830;
 }
 
+.borrar{
+
+background:#00B4D8;
+
+}
+
+.total{
+
+background:#FF006E;
+
+grid-column:span 3;
+
+}
+
 #resultado{
 
 margin-top:20px;
 
-font-size:24px;
-
 text-align:center;
 
-color:#333;
+font-size:28px;
 
 font-weight:bold;
+
+color:#444;
 
 }
 
@@ -116,59 +162,146 @@ font-weight:bold;
 
 <div class="calculadora">
 
-<h1>🩵 Calculadora</h1>
+<h1>🩷 Calculadora</h1>
 
-<input id="a" type="number" placeholder="Primer número">
+<input
+id="num1"
+type="number"
+placeholder="Número 1">
 
-<input id="b" type="number" placeholder="Segundo número">
+<input
+id="num2"
+type="number"
+placeholder="Número 2">
 
 <div class="botones">
 
-<button class="suma" onclick="calc('+')">＋</button>
+<button
+class="suma"
+onclick="calcular('+')">
++
+</button>
 
-<button class="resta" onclick="calc('-')">－</button>
+<button
+class="resta"
+onclick="calcular('-')">
+−
+</button>
 
-<button class="multi" onclick="calc('*')">×</button>
+<button
+class="multi"
+onclick="calcular('*')">
+×
+</button>
 
-<button class="div" onclick="calc('/')">÷</button>
+<button
+class="div"
+onclick="calcular('/')">
+÷
+</button>
+
+<button
+class="borrar"
+onclick="borrarUno()">
+⌫
+</button>
+
+<button
+class="total"
+onclick="borrarTodo()">
+🗑️ BORRAR TODO
+</button>
 
 </div>
 
-<div id="resultado">Resultado</div>
+<div id="resultado">
+Resultado
+</div>
 
 </div>
 
 <script>
 
-function calc(op){
+function calcular(op){
 
-let a=Number(document.getElementById("a").value);
+let a=
+Number(
+document.getElementById("num1").value
+);
 
-let b=Number(document.getElementById("b").value);
+let b=
+Number(
+document.getElementById("num2").value
+);
 
 let r;
 
-if(op==='+') r=a+b;
+if(op==="+")
+r=a+b;
 
-if(op==='-') r=a-b;
+if(op==="-")
+r=a-b;
 
-if(op==='*') r=a*b;
+if(op==="*")
+r=a*b;
 
-if(op==='/'){
+if(op==="/"){
 
 if(b===0){
 
-r="No dividir entre 0";
+r=
+"No dividir entre 0";
 
-}else{
+}
 
-r=a/b;
+else{
+
+r=
+(a/b)
+.toFixed(2);
 
 }
 
 }
 
-document.getElementById("resultado").innerHTML=r;
+document
+.getElementById(
+"resultado"
+)
+.innerHTML=r;
+
+}
+
+function borrarUno(){
+
+document
+.getElementById(
+"num2"
+)
+.value="";
+
+}
+
+function borrarTodo(){
+
+document
+.getElementById(
+"num1"
+)
+.value="";
+
+document
+.getElementById(
+"num2"
+)
+.value="";
+
+document
+.getElementById(
+"resultado"
+)
+.innerHTML=
+"Resultado";
 
 }
 
@@ -177,3 +310,4 @@ document.getElementById("resultado").innerHTML=r;
 </body>
 
 </html>
+
